@@ -1,0 +1,63 @@
+/* Chatbot ConArte — usa la paleta grafito y lima */
+#conarte-chatbot { font-family: inherit; }
+
+.cb-lanzador {
+  position: fixed; right: 20px; bottom: 90px;          /* encima del botón de WhatsApp (58 px + 20 px) */
+  width: 58px; height: 58px; border: 0; border-radius: 50%;
+  background: var(--grafito, #1F2B33); color: var(--lima-claro, #A9D14A);
+  font-size: 26px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3); z-index: 1050; cursor: pointer;
+  transition: transform .15s ease;
+}
+.cb-lanzador:hover { transform: scale(1.08); }
+.cb-lanzador.cb-oculto { display: none; }
+
+.cb-ventana {
+  position: fixed; right: 20px; bottom: 20px;
+  width: 360px; max-width: calc(100vw - 24px); height: 520px; max-height: calc(100vh - 40px);
+  background: #fff; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35); z-index: 1060;
+}
+.cb-ventana[hidden] { display: none; }
+
+.cb-cabecera {
+  background: var(--grafito, #1F2B33); color: #fff;
+  padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 3px solid var(--lima, #8AB61D);
+}
+.cb-cabecera strong { display: block; font-size: 1rem; }
+.cb-cabecera span { font-size: .78rem; color: var(--lima-claro, #A9D14A); }
+.cb-cerrar { background: transparent; border: 0; color: #fff; font-size: 1.05rem; cursor: pointer; padding: 4px 8px; }
+
+.cb-cuerpo { flex: 1; overflow-y: auto; padding: 14px; background: var(--niebla, #F2F5F6); display: flex; flex-direction: column; gap: 8px; }
+
+.cb-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: .92rem; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
+.cb-bot { background: #fff; color: var(--grafito, #1F2B33); align-self: flex-start; border: 1px solid var(--linea, #D8E0E4); border-bottom-left-radius: 3px; }
+.cb-usuario { background: var(--bosque, #3D752C); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.cb-escribiendo { color: var(--texto-suave, #5B6B75); letter-spacing: 2px; }
+
+.cb-chips { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.cb-chip {
+  background: #fff; border: 1px solid var(--lima, #8AB61D); color: var(--grafito, #1F2B33);
+  border-radius: 16px; padding: 6px 12px; font-size: .84rem; text-align: left; cursor: pointer;
+}
+.cb-chip:hover { background: var(--lima, #8AB61D); }
+
+.cb-contacto { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-enlace {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
+  background: var(--grafito, #1F2B33); color: #fff; font-size: .84rem; text-decoration: none;
+}
+.cb-enlace:hover { color: #fff; opacity: .9; }
+.cb-enlace.cb-wa { background: #25D366; }
+
+.cb-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--linea, #D8E0E4); background: #fff; }
+.cb-campo { flex: 1; border: 1px solid #B8C6CE; border-radius: 20px; padding: 8px 14px; font-size: .92rem; min-width: 0; }
+.cb-campo:focus { outline: 0; border-color: var(--lima, #8AB61D); box-shadow: 0 0 0 .18rem rgba(138, 182, 29, .25); }
+.cb-enviar { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--lima, #8AB61D); color: var(--grafito, #1F2B33); cursor: pointer; }
+.cb-enviar:disabled { opacity: .5; }
+
+@media (max-width: 576px) {
+  .cb-ventana { right: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+}

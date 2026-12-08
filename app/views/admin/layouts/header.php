@@ -7,6 +7,7 @@ $menu = [
     ['categorias', '/admin/categorias', 'bi-tags',         'Categorías'],
     ['carrusel',   '/admin/carrusel',   'bi-images',       'Carrusel'],
     ['mensajes',   '/admin/mensajes',   'bi-envelope',     'Mensajes'],
+    ['chatbot',    '/admin/chatbot',    'bi-chat-dots',    'Chatbot'],
 ];
 if ($esAdmin) {
     $menu[] = ['usuarios', '/admin/usuarios', 'bi-people', 'Usuarios'];

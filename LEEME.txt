@@ -1,0 +1,23 @@
+CHATBOT CONARTE — instalación (5 minutos)
+
+1) Base de datos: abre phpMyAdmin → conarte_db → pestaña SQL → pega el contenido de
+   cambios_chatbot.sql → Continuar. (Crea la tabla chatbot_consultas y agrega 9 preguntas frecuentes.)
+   Ejecútalo UNA sola vez.
+
+2) Archivos: en Terminal, desde la carpeta donde descomprimiste este zip:
+     cp -R conarte-chatbot/. ~/Proyectos/web-conarte/
+   Sobrescribe 2 archivos existentes (solo les agrega el chatbot / el menú):
+     app/views/layouts/footer.php
+     app/views/admin/layouts/header.php
+   Los demás son nuevos. (cambios_chatbot.sql y este LEEME también se copian; puedes borrarlos del proyecto.)
+
+3) Probar: abre el sitio, recarga sin caché (ventana privada) y pulsa el botón oscuro de burbuja
+   (arriba del botón verde de WhatsApp). En el panel: Chatbot en el menú lateral.
+
+Archivos nuevos:
+  core/ChatbotMotor.php                      motor de coincidencia
+  app/controllers/ChatbotController.php      endpoints públicos /chatbot/inicio y /chatbot/preguntar
+  app/controllers/admin/ChatbotController.php  módulo del panel
+  app/models/ChatbotFaq.php, ChatbotConsulta.php
+  app/views/admin/chatbot/index.php, form.php
+  public/assets/js/chatbot.js, public/assets/css/chatbot.css

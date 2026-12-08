@@ -30,6 +30,11 @@
     <i class="bi bi-whatsapp"></i>
 </a>
 
+<!-- Chatbot -->
+<div id="conarte-chatbot" data-url="<?= BASE_URL ?>/chatbot"></div>
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/chatbot.css">
+<script src="<?= BASE_URL ?>/assets/js/chatbot.js" defer></script>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
